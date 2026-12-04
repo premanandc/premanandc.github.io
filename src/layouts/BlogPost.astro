@@ -6,6 +6,7 @@ import Lightbox from '../components/blog/Lightbox.tsx';
 import SeriesNav from '../components/blog/SeriesNav.astro';
 import DraftFeedbackAnchors from '../components/blog/DraftFeedbackAnchors.tsx';
 import { buildFeedbackUrl } from '../utils/feedback';
+import { copyrightHolders, LICENSE, OWNER } from '../utils/copyright';
 
 interface SeriesInfo {
   name: string;
@@ -28,9 +29,13 @@ interface Props {
   series?: SeriesInfo;
   seriesParts?: SeriesPart[];
   unlisted?: boolean;
+  coAuthors?: string[];
 }
 
-const { title, date, tags, readingTime, coverImage, excerpt, series, seriesParts, unlisted = false } = Astro.props;
+const { title, date, tags, readingTime, coverImage, excerpt, series, seriesParts, unlisted = false, coAuthors = [] } = Astro.props;
+
+const copyrightYear = date.getUTCFullYear();
+const holders = copyrightHolders(coAuthors);
 
 const slug = Astro.url.pathname.replace('/blog/', '').replace(/\/$/, '');
 const ogImage = coverImage ?? `/og/${slug}.png`;
@@ -47,6 +52,9 @@ const articleSchema = {
   'headline': title,
   'description': excerpt,
   'datePublished': date.toISOString(),
+  'copyrightYear': copyrightYear,
+  'copyrightHolder': [OWNER, ...coAuthors].map(name => ({ '@type': 'Person', 'name': name })),
+  'license': LICENSE.url,
   'author': {
     '@type': 'Person',
     'name': 'Prem Chandrasekaran',
@@ -116,6 +124,9 @@ const articleSchema = {
     <div class="article-with-toc">
       <div class="article-body">
         <slot />
+        <p class="article-license">
+          &copy; {copyrightYear} {holders}. Licensed under <a rel="license" href={LICENSE.url}>{LICENSE.name}</a>, except third-party images, logos and quotes.
+        </p>
         {unlisted && feedbackUrl && (
           <aside class="feedback-card" aria-label="Send feedback on this draft">
             <div class="feedback-card-text">
@@ -289,6 +300,16 @@ const articleSchema = {
   .article-body :global(.feedback-anchor:hover),
   .article-body :global(.feedback-anchor:focus) {
     opacity: 1;
+  }
+
+  .article-body .article-license {
+    clear: both;
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-secondary);
   }
 
   .article-header {

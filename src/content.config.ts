@@ -14,6 +14,8 @@ const blog = defineCollection({
       part: z.number(),
       total: z.number(),
     }).optional(),
+    // People who share copyright with the site owner
+    coAuthors: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
     unlisted: z.boolean().default(false),
   }),

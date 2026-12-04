@@ -1,9 +1,11 @@
 ---
+import { OWNER, LICENSE } from '../utils/copyright';
+
 const year = new Date().getFullYear();
 ---
 
 <footer>
-  <span>&copy; {year} Prem Chandrasekaran</span>
+  <span>&copy; {year} {OWNER}. Content licensed under <a rel="license" href={LICENSE.url}>{LICENSE.name}</a> unless otherwise noted.</span>
   <span class="footer-links">
     <a href="https://x.com/premanandc" target="_blank" rel="noopener noreferrer">X</a>
     <span class="dot">&middot;</span>
@@ -24,6 +26,22 @@ const year = new Date().getFullYear();
     align-items: center;
     font-size: 13px;
     color: var(--text-secondary);
+  }
+
+  /* Link sits inside a sentence, so it needs a cue other than color */
+  footer > span:first-child a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Narrow screens: the longer notice needs its own line */
+  @media (max-width: 640px) {
+    footer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 24px 16px;
+    }
   }
 
   .footer-links a {
