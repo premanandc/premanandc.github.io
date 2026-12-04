@@ -17,14 +17,17 @@
     "astro": "^7.4.13",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "satori": "^0.26.0",
-    "sharp": "^0.34.5"
+    "satori": "^0.63.2",
+    "sharp": "^0.35.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "pagefind": "^1.5.2",
-    "typescript": "^5.9.3"
+    "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "fflate": "^0.7.5"
   }
 }

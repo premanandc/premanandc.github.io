@@ -37,6 +37,8 @@ export async function GET({ props }: APIContext) {
           justifyContent: 'space-between',
           width: '1200px',
           height: '630px',
+          // Satori 0.63 defaults to content-box; keep the padding inside 1200x630.
+          boxSizing: 'border-box',
           background: 'linear-gradient(135deg, #fafaf9 0%, #f5f5f4 100%)',
           padding: '60px',
           fontFamily: 'Inter',
