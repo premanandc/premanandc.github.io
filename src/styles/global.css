@@ -5,7 +5,8 @@
   --bg-surface: #ffffff;
   --text-primary: #1c1917;
   --text-secondary: #78716c;
-  --accent: #0d9488;
+  --accent: #0f766e;
+  --accent-on-dark: #2dd4bf;
   --accent-secondary: #2563eb;
   --border: #e7e5e4;
   --code-bg: #1c1917;
@@ -35,6 +36,14 @@ a {
 
 a:hover {
   color: var(--accent-secondary);
+}
+
+/* Links inside running text need a cue other than color (WCAG 1.4.1).
+   Classless links only, so card, nav and button links keep their own styles. */
+:where(.article-body, .about-content, .now-list, .pulse-bar, .entry-meta) a:not([class]) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 code, pre {
@@ -275,9 +284,9 @@ th {
 /* ── Blog Components ── */
 :root {
   --callout-info-bg: rgba(13, 148, 136, 0.06);
-  --callout-info-border: #0d9488;
+  --callout-info-border: var(--accent);
   --callout-warning-bg: rgba(217, 119, 6, 0.06);
-  --callout-warning-border: #d97706;
+  --callout-warning-border: #b45309;
   --callout-tip-bg: rgba(37, 99, 235, 0.06);
   --callout-tip-border: #2563eb;
   --callout-insight-bg: rgba(124, 58, 237, 0.06);
@@ -546,13 +555,13 @@ th {
 }
 
 .copy-code-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent-on-dark);
+  color: var(--accent-on-dark);
 }
 
 .copy-code-btn.copied {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent-on-dark);
+  color: var(--accent-on-dark);
 }
 
 /* ── Table of Contents ── */
@@ -740,7 +749,7 @@ th {
 }
 
 .search-result-excerpt mark {
-  background: rgba(13, 148, 136, 0.15);
+  background: rgba(13, 148, 136, 0.1);
   color: var(--accent);
   padding: 0 2px;
   border-radius: 2px;
