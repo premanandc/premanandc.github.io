@@ -10,6 +10,8 @@ export default function Search() {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchResult[]>([]);
+  // Unknown on the server; set after mount so server and client HTML match on hydration
+  const [modKey, setModKey] = useState<'⌘' | 'Ctrl' | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const pagefindRef = useRef<any>(null);
 
@@ -36,6 +38,10 @@ export default function Search() {
       search.results.slice(0, 8).map((r: any) => r.data())
     );
     setResults(items);
+  }, []);
+
+  useEffect(() => {
+    setModKey(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl');
   }, []);
 
   useEffect(() => {
@@ -71,13 +77,25 @@ export default function Search() {
 
   return (
     <>
-      <button className="search-trigger" onClick={() => setIsOpen(true)} aria-label="Search">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <button
+        type="button"
+        className="search-trigger"
+        onClick={() => setIsOpen(true)}
+        aria-keyshortcuts="Meta+K Control+K"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8" />
           <line x1="21" y1="21" x2="16.65" y2="16.65" />
         </svg>
-        <span className="search-shortcut">
-          <kbd>{navigator?.platform?.includes('Mac') ? '⌘' : 'Ctrl'}</kbd>
+        <span className="sr-only">Search</span>
+        {/* Hidden from assistive tech: aria-keyshortcuts announces the shortcut.
+            Invisible until mount, so the hint does not flash Ctrl before ⌘. */}
+        <span
+          className="search-shortcut"
+          aria-hidden="true"
+          style={modKey ? undefined : { visibility: 'hidden' }}
+        >
+          <kbd>{modKey ?? 'Ctrl'}</kbd>
           <kbd>K</kbd>
         </span>
       </button>
@@ -94,6 +112,7 @@ export default function Search() {
                 ref={inputRef}
                 type="text"
                 className="search-input"
+                aria-label="Search"
                 placeholder="Search articles, talks, pages..."
                 value={query}
                 onChange={e => handleSearch(e.target.value)}
