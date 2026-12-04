@@ -36,6 +36,8 @@ const { title, date, tags, readingTime, coverImage, excerpt, series, seriesParts
 
 const copyrightYear = date.getUTCFullYear();
 const holders = copyrightHolders(coAuthors);
+// Co-written work is not ours alone to license, so it keeps all rights reserved
+const openLicense = coAuthors.length === 0;
 
 const slug = Astro.url.pathname.replace('/blog/', '').replace(/\/$/, '');
 const ogImage = coverImage ?? `/og/${slug}.png`;
@@ -54,7 +56,7 @@ const articleSchema = {
   'datePublished': date.toISOString(),
   'copyrightYear': copyrightYear,
   'copyrightHolder': [OWNER, ...coAuthors].map(name => ({ '@type': 'Person', 'name': name })),
-  'license': LICENSE.url,
+  ...(openLicense && { 'license': LICENSE.url }),
   'author': {
     '@type': 'Person',
     'name': 'Prem Chandrasekaran',
@@ -125,7 +127,10 @@ const articleSchema = {
       <div class="article-body">
         <slot />
         <p class="article-license">
-          &copy; {copyrightYear} {holders}. Licensed under <a rel="license" href={LICENSE.url}>{LICENSE.name}</a>, except third-party images, logos and quotes.
+          &copy; {copyrightYear} {holders}.
+          {openLicense
+            ? <>Licensed under <a rel="license" href={LICENSE.url}>{LICENSE.name}</a>, except third-party images, logos and quotes.</>
+            : <>All rights reserved.</>}
         </p>
         {unlisted && feedbackUrl && (
           <aside class="feedback-card" aria-label="Send feedback on this draft">
