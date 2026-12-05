@@ -12,7 +12,7 @@ series:
 
 import Callout from '../../components/blog/Callout.tsx';
 
-In this second part of our three-part series, we examine the bottlenecks that prevent faster coding from translating into faster delivery. [Part 1](/blog/ai-sdlc-part-1-ecosystem) laid the foundation by exploring the AI-augmented SDLC ecosystem — the tools, their capabilities, and where they genuinely shine. Here, we look at what happens when the conditions around coding aren't right: unclear requirements, immature frameworks, shifting APIs, and post-coding friction that compounds. In [Part 3](/blog/ai-sdlc-part-3-making-it-work), we pull together the pattern and discuss what actually makes AI-augmented SDLC work.
+In this second part of our three-part series, we examine the bottlenecks that prevent faster coding from translating into faster delivery. [Part 1](/blog/ai-sdlc-part-1-ecosystem) laid the foundation by exploring the AI-augmented SDLC ecosystem, including the tools, their capabilities, and where they genuinely shine. Here, we look at what happens when the conditions around coding aren't right: unclear requirements, immature frameworks, shifting APIs, and post-coding friction that compounds. In [Part 3](/blog/ai-sdlc-part-3-making-it-work), we pull together the pattern and discuss what actually makes AI-augmented SDLC work.
 
 ---
 
@@ -100,7 +100,7 @@ Each rebuild was fast thanks to AI tools. But the rebuilds were caused by shifti
 
 Here's the critical insight from the A2A project, and the one I think matters most for engineering leaders:
 
-**The team was never idle.** AI tools ensured there was always code being written — speculatively, against assumptions, against reference implementations. The single-agent prototype was built early. Models were generated from the CLI. Code was written against LangGraph 0.5.27's patterns. Everyone was productively busy.
+**The team was never idle.** AI tools ensured there was always code being written. It was written speculatively, against assumptions, and against reference implementations. The single-agent prototype was built early. Models were generated from the CLI. Code was written against LangGraph 0.5.27's patterns. Everyone was productively busy.
 
 But:
 
@@ -109,7 +109,7 @@ But:
 - Code written against 0.5.27 assumptions was adjusted when 0.7.5 patterns became clear.
 
 <Callout variant="warning" label="The Illusion of Progress" client:visible>
-The AI tools masked the problem by making rework cheap enough to seem productive. The team was always moving fast — just not always forward. In 10 working weeks, coding was 10-15% of the time, and much of that coding was done more than once.
+The AI tools masked the problem by making rework cheap enough to seem productive. The team was always moving fast, just not always forward. In 10 working weeks, coding was 10-15% of the time, and much of that coding was done more than once.
 </Callout>
 
 This is a subtle trap. When coding is essentially free, there's no natural pressure to wait for clarity before building. You code against assumptions. Those assumptions change. You rebuild. Each iteration is fast. But the total time is dominated by the cycle of assumption → invalidation → rebuild, not by the speed of any individual build.

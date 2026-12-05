@@ -61,7 +61,7 @@ The code review workflow deserves special mention: paste a screenshot of review 
 
 Claude Code offered constructs that Copilot seemed to lack at the time of writing (Copilot's January 2026 release may close some gaps):
 
-<ExpandableSection title="Skills, Subagents, Plan Mode, and Hooks — click to expand" client:load>
+<ExpandableSection title="Skills, Subagents, Plan Mode, and Hooks (click to expand)" client:load>
 
 **Skills** are markdown files encoding domain expertise that persist across sessions. On the Java project, I created six testing skills: unit tests, Testcontainers, Spring REST Docs, ArchUnit, BDD with Cucumber and Playwright, and JMH with Gatling. Each skill codified the conventions and patterns a senior engineer would bring to that specific testing type: not just "write a test," but "write a test *the way this project writes tests*." Skills live in the project repository, so any developer using Claude Code gets the same quality guardrails.
 
@@ -195,7 +195,7 @@ Each rebuild was fast thanks to AI tools. But the rebuilds were caused by shifti
 
 Here's the critical insight from the A2A project, and the one I think matters most for engineering leaders:
 
-**The team was never idle.** AI tools ensured there was always code being written — speculatively, against assumptions, against reference implementations. The single-agent prototype was built early. Models were generated from the CLI. Code was written against LangGraph 0.5.27's patterns. Everyone was productively busy.
+**The team was never idle.** AI tools ensured there was always code being written. It was written speculatively, against assumptions, and against reference implementations. The single-agent prototype was built early. Models were generated from the CLI. Code was written against LangGraph 0.5.27's patterns. Everyone was productively busy.
 
 But:
 
@@ -204,7 +204,7 @@ But:
 - Code written against 0.5.27 assumptions was adjusted when 0.7.5 patterns became clear.
 
 <Callout variant="warning" label="The Illusion of Progress" client:visible>
-The AI tools masked the problem by making rework cheap enough to seem productive. The team was always moving fast — just not always forward. In 10 working weeks, coding was 10-15% of the time, and much of that coding was done more than once.
+The AI tools masked the problem by making rework cheap enough to seem productive. The team was always moving fast, just not always forward. In 10 working weeks, coding was 10-15% of the time, and much of that coding was done more than once.
 </Callout>
 
 This is a subtle trap. When coding is essentially free, there's no natural pressure to wait for clarity before building. You code against assumptions. Those assumptions change. You rebuild. Each iteration is fast. But the total time is dominated by the cycle of assumption → invalidation → rebuild, not by the speed of any individual build.
@@ -272,7 +272,7 @@ Given these experiences, what would have had higher leverage than AI coding tool
 
 **Requirements clarity processes.** Prototype-driven discovery has real value, but on the personal assistant project, the decision cycle with the product owner was the actual bottleneck. Structuring those decisions differently would have done more than any coding tool.
 
-**Reducing speculative coding.** Sometimes the highest-leverage move is to wait for clarity rather than build against assumptions. When coding is cheap, this feels counterintuitive — why not just build it and see? Because the rework cycle has costs beyond coding: context switching, review overhead, debugging integration issues that only exist because the foundation shifted.
+**Reducing speculative coding.** Sometimes the highest-leverage move is to wait for clarity rather than build against assumptions. When coding is cheap, this feels counterintuitive. Why not just build it and see? Because the rework cycle has costs beyond coding: context switching, review overhead, debugging integration issues that only exist because the foundation shifted.
 
 ---
 
@@ -287,7 +287,7 @@ The real value of AI coding tools may not be delivery speed at all. It might be 
 These are substantial benefits: they change what's possible in a single coding session, and they raise the floor of quality across a team. They're just not "10x delivery." And pretending they are sets teams up for the same disappointment I watched play out on two of three projects: everyone coding faster, nobody shipping sooner.
 
 <Callout variant="info" label="The Arithmetic" client:visible>
-If coding is 10-15% of your delivery time, a 10x improvement in coding speed gets you — at most — a 15% improvement in delivery. The other 85% is requirements, architecture, coordination, review, dependencies, and waiting.
+If coding is 10-15% of your delivery time, a 10x improvement in coding speed gets you at most a 15% improvement in delivery. The other 85% is requirements, architecture, coordination, review, dependencies, and waiting.
 </Callout>
 
 Want to ship faster? Fix those.
