@@ -10,7 +10,8 @@ Updated 4 December 2026.
 
 - Done: 1 (analytics async), 2 (resized WebP thumbnails, home images 4.6 MB to 193 KB), 3 (co-authors in bylines and JSON-LD), 4 (compact talk rows, section spacing), 5 (home lead rewritten), 6 (4px spacing scale), 7 (social previews restyled, co-authors named).
 - Also done: 9 (byline wraps cleanly), 10 (search focus ring), 11 (em-dashes replaced in four posts), 12 (unused deck theme removed).
-- Open: 8 (brand dot colour, on hold by choice), 13 (needs a larger headshot from Prem).
+- Also done: 8 (brand dot now teal).
+- Open: 13 (needs a larger headshot from Prem).
 
 ## Summary
 
