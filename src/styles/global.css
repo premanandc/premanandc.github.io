@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..800;1,400..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=JetBrains+Mono:wght@400;500&display=swap');
-
 :root {
   /* Palette. One brand hue (teal, 186) used sparingly; neutrals carry a
      trace of it. Contrast on --bg: text-secondary 5.3:1, accent 5.3:1. */
