@@ -38,12 +38,17 @@ const personSchema = {
       <p>I'm Prem Chandrasekaran, {role.title} at <a href={role.org.url} target="_blank" rel="noopener noreferrer">{role.org.name}</a>. I build software, lead engineering teams, and write about the gap between what technology promises and what it actually delivers. I also co-host the <a href={podcast.url} target="_blank" rel="noopener noreferrer">{podcast.name}</a>.</p>
 
       <h2>Books</h2>
-      <ul>
+      <ul class="book-list">
         {books.map(book => (
-          <li>
-            <a href={book.url} target="_blank" rel="noopener noreferrer"><strong>{book.title}</strong></a>, co-written with {book.coAuthor.url
-              ? <a href={book.coAuthor.url} target="_blank" rel="noopener noreferrer">{book.coAuthor.name}</a>
-              : book.coAuthor.name}. {book.note}
+          <li class="book">
+            <a href={book.url} target="_blank" rel="noopener noreferrer" class="book-cover" tabindex="-1" aria-hidden="true">
+              <img src={book.cover} alt="" width="72" height="90" loading="lazy" />
+            </a>
+            <p>
+              <a href={book.url} target="_blank" rel="noopener noreferrer"><strong>{book.title}</strong></a>, co-written with {book.coAuthor.url
+                ? <a href={book.coAuthor.url} target="_blank" rel="noopener noreferrer">{book.coAuthor.name}</a>
+                : book.coAuthor.name}. {book.note}
+            </p>
           </li>
         ))}
       </ul>
@@ -92,6 +97,38 @@ const personSchema = {
     margin-top: 2rem;
     margin-bottom: 0.75rem;
     font-size: var(--text-lg);
+  }
+
+  /* Books: cover beside the text, no bullet */
+  .about-content .book-list {
+    list-style: none;
+    padding-left: 0;
+    display: grid;
+    gap: 20px;
+  }
+
+  .about-content .book {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 0;
+  }
+
+  .about-content .book p {
+    margin-bottom: 0;
+  }
+
+  .book-cover {
+    flex-shrink: 0;
+    line-height: 0;
+  }
+
+  .book-cover img {
+    width: 72px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 2px;
+    box-shadow: 0 1px 2px oklch(0.22 0.012 var(--hue) / 0.12), 0 4px 10px oklch(0.22 0.012 var(--hue) / 0.08);
   }
 
   .about-content h3 {
