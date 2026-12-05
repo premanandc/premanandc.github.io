@@ -90,6 +90,11 @@ export default defineConfig({
     },
   ],
   output: 'static',
+  // Put the site CSS (about 22 KB) in each page, so first paint does not wait
+  // for a stylesheet request on slow connections.
+  build: {
+    inlineStylesheets: 'always',
+  },
   // Astro 7 defaults to 'jsx', which drops whitespace between elements and
   // glues words together in pages and in the search index.
   compressHTML: true,
