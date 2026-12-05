@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import JsonLd from '../components/JsonLd.astro';
-import { books, role, podcast } from '../data/profile';
+import { books, role, podcast, otherStages } from '../data/profile';
 import { talks } from '../data/talks';
 
 // Distinct events, newest first, for the speaking section
-const pastEvents = [...new Set(talks.filter(t => !t.unlisted).map(t => t.event))];
+const pastEvents = [...new Set([...otherStages, ...talks.filter(t => !t.unlisted).map(t => t.event)])];
 
 const linkedIn = 'https://linkedin.com/in/premanandc';
 
@@ -59,7 +59,7 @@ const personSchema = {
       <p>I give conference talks and run workshops on AI-assisted delivery, domain-driven design, and data architecture. Past stages include {pastEvents.join(', ')}. To invite me, <a href={linkedIn} target="_blank" rel="noopener noreferrer">send me a message on LinkedIn</a>.</p>
 
       <h3>Speaker bio</h3>
-      <p class="speaker-bio">Prem Chandrasekaran is {role.title} at {role.org.name}. Prem writes and speaks about AI-assisted software delivery, domain-driven design, and data architecture. Prem wrote <em>{books[0].title}</em> with {books[0].coAuthor.name}, and is writing <em>{books[1].title}</em> with {books[1].coAuthor.name} for O'Reilly. Prem also co-hosts the {podcast.name}.</p>
+      <p class="speaker-bio">Prem Chandrasekaran is {role.title} at {role.org.name}. He writes and speaks about AI-assisted software delivery, domain-driven design, and data architecture. He wrote <em>{books[0].title}</em> with {books[0].coAuthor.name}, and is writing <em>{books[1].title}</em> with {books[1].coAuthor.name} for O'Reilly. He also co-hosts the {podcast.name}.</p>
       <p><a href="/images/headshot.png" download="prem-chandrasekaran-headshot.png">Download headshot</a></p>
 
       <h2>Get in Touch</h2>

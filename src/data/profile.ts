@@ -40,6 +40,9 @@ export const books: Book[] = [
   },
 ];
 
+// Stages that are not in the talks data, such as workshops, newest first
+export const otherStages = ['QCon San Francisco'];
+
 export const podcast = {
   name: 'Thoughtworks Technology Podcast',
   url: 'https://www.thoughtworks.com/insights/podcasts/technology-podcasts',
