@@ -1,17 +1,26 @@
 @import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..800;1,400..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-  --bg: #fafaf9;
-  --bg-surface: #ffffff;
-  --text-primary: #1c1917;
-  --text-secondary: #78716c;
-  --accent: #0f766e;
-  --accent-on-dark: #2dd4bf;
-  --accent-secondary: #2563eb;
-  --border: #e7e5e4;
-  --code-bg: #1c1917;
-  --tag-bg: rgba(13, 148, 136, 0.08);
-  --tag-border: rgba(13, 148, 136, 0.2);
+  /* Palette. One brand hue (teal, 186) used sparingly; neutrals carry a
+     trace of it. Contrast on --bg: text-secondary 5.3:1, accent 5.3:1. */
+  --hue: 186;
+  --bg: oklch(0.985 0.003 var(--hue));
+  --bg-surface: oklch(0.995 0.002 var(--hue));
+  --wash: oklch(0.975 0.006 var(--hue));        /* quiet panels, hover rows */
+  --text-primary: oklch(0.22 0.012 var(--hue)); /* headings, ink */
+  --text-body: oklch(0.3 0.012 var(--hue));     /* reading text */
+  --text-secondary: oklch(0.52 0.012 var(--hue));
+  --border: oklch(0.91 0.006 var(--hue));
+  --accent: oklch(0.51 0.086 var(--hue));       /* links and active states only */
+  --accent-hover: oklch(0.42 0.075 var(--hue));
+  --accent-tint: oklch(0.96 0.014 var(--hue));
+  --warning: oklch(0.5 0.12 55);
+  --warning-tint: oklch(0.97 0.02 70);
+  --code-bg: oklch(0.22 0.012 var(--hue));
+  --code-header: oklch(0.27 0.012 var(--hue));
+  --code-text: oklch(0.92 0.006 var(--hue));
+  --code-muted: oklch(0.72 0.012 var(--hue));
+  --accent-on-dark: oklch(0.8 0.12 var(--hue));
 
   /* Hanken Grotesk for headings and interface, Literata for long-form reading */
   --font-ui: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
@@ -49,7 +58,7 @@ a {
 }
 
 a:hover {
-  color: var(--accent-secondary);
+  color: var(--accent-hover);
 }
 
 /* Links inside running text need a cue other than color (WCAG 1.4.1).
@@ -58,6 +67,10 @@ a:hover {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+}
+
+:where(.article-body, .about-content, .now-list, .entry-meta) a:not([class]):hover {
+  text-decoration-thickness: 2px;
 }
 
 /* One focus ring for every interactive element, keyboard only */
@@ -119,7 +132,7 @@ code, pre {
 
 pre {
   background: var(--code-bg);
-  color: #e2e8f0;
+  color: var(--code-text);
   border-radius: 10px;
   padding: 24px;
   font-size: var(--text-xs);
@@ -128,8 +141,9 @@ pre {
 }
 
 code:not(pre code) {
-  background: rgba(13, 148, 136, 0.08);
-  color: var(--accent);
+  background: var(--wash);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
   padding: 2px 6px;
   border-radius: 4px;
   font-size: 0.9em;
@@ -157,14 +171,26 @@ h1 { font-size: var(--text-2xl); font-weight: 800; }
 h2 { font-size: var(--text-xl); font-weight: 700; }
 h3 { font-size: var(--text-lg); font-weight: 600; }
 
+/* Indented, with a hanging quotation mark instead of a side stripe */
 blockquote {
-  border-left: 3px solid var(--accent);
-  padding: 2px 0 2px 20px;
-  margin: 24px 0;
+  position: relative;
+  padding-left: 28px;
+  margin: 28px 0;
   font-size: var(--text-base);
-  color: var(--text-secondary);
+  color: var(--text-body);
   font-style: italic;
-  line-height: 1.7;
+  line-height: 1.65;
+}
+
+blockquote::before {
+  content: '\201C';
+  position: absolute;
+  left: 0;
+  top: -0.15em;
+  font-size: 2.2em;
+  line-height: 1;
+  color: var(--accent);
+  font-style: normal;
 }
 
 hr {
@@ -222,7 +248,7 @@ th {
 
 .filter-tag.active {
   background: var(--accent);
-  color: white;
+  color: var(--bg-surface);
   border-color: var(--accent);
 }
 
@@ -243,7 +269,7 @@ th {
 }
 
 .entry:hover {
-  background: rgba(13, 148, 136, 0.02);
+  background: var(--wash);
   margin: 0 -16px;
   padding: 24px 16px;
   border-radius: 8px;
@@ -321,7 +347,7 @@ th {
 
 .entry-tags {
   display: flex;
-  gap: 6px;
+  gap: 0;
   margin-top: 10px;
   flex-wrap: wrap;
 }
@@ -332,14 +358,17 @@ th {
   font-weight: 500;
 }
 
+/* Tags read as quiet metadata, separated by dots. Only the filter bar uses buttons. */
 .tag {
   font-size: var(--text-xs);
   font-weight: 500;
-  padding: 3px 10px;
-  border-radius: 99px;
-  background: var(--tag-bg);
-  color: var(--accent);
-  border: 1px solid var(--tag-border);
+  color: var(--text-secondary);
+}
+
+.tag + .tag::before {
+  content: '\00B7';
+  margin: 0 6px;
+  color: var(--text-secondary);
 }
 
 /* Narrow screens: cover above the text, so the title gets the full width */
@@ -357,21 +386,11 @@ th {
 }
 
 /* ── Blog Components ── */
-:root {
-  --callout-info-bg: rgba(13, 148, 136, 0.06);
-  --callout-info-border: var(--accent);
-  --callout-warning-bg: rgba(217, 119, 6, 0.06);
-  --callout-warning-border: #b45309;
-  --callout-tip-bg: rgba(37, 99, 235, 0.06);
-  --callout-tip-border: #2563eb;
-  --callout-insight-bg: rgba(124, 58, 237, 0.06);
-  --callout-insight-border: #7c3aed;
-}
-
+/* Two callout kinds. Note (default; .tip and .insight render the same) and warning. */
 .callout {
-  border-left: 3px solid var(--callout-info-border);
-  background: var(--callout-info-bg);
-  border-radius: 0 8px 8px 0;
+  border: 1px solid var(--border);
+  background: var(--wash);
+  border-radius: 8px;
   padding: 16px 20px;
   margin: 24px 0;
   max-width: 680px;
@@ -383,13 +402,13 @@ th {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 6px;
-  color: var(--callout-info-border);
+  color: var(--accent);
 }
 
 .callout-content {
   font-size: var(--text-sm);
   line-height: 1.7;
-  color: #292524;
+  color: var(--text-body);
 }
 
 .callout-content p {
@@ -401,30 +420,12 @@ th {
 }
 
 .callout.warning {
-  border-left-color: var(--callout-warning-border);
-  background: var(--callout-warning-bg);
+  border-color: color-mix(in oklch, var(--warning) 35%, transparent);
+  background: var(--warning-tint);
 }
 
 .callout.warning .callout-label {
-  color: var(--callout-warning-border);
-}
-
-.callout.tip {
-  border-left-color: var(--callout-tip-border);
-  background: var(--callout-tip-bg);
-}
-
-.callout.tip .callout-label {
-  color: var(--callout-tip-border);
-}
-
-.callout.insight {
-  border-left-color: var(--callout-insight-border);
-  background: var(--callout-insight-bg);
-}
-
-.callout.insight .callout-label {
-  color: var(--callout-insight-border);
+  color: var(--warning);
 }
 
 /* Pull quote that repeats a line from nearby text (martinfowler.com soundbite style) */
@@ -432,7 +433,7 @@ th {
   margin: 24px 0;
   padding: 14px 18px;
   border-top: 3px solid var(--accent);
-  background: var(--callout-info-bg);
+  background: var(--accent-tint);
   font-size: var(--text-lg);
   font-style: italic;
   line-height: 1.45;
@@ -546,7 +547,7 @@ th {
   padding: 0 20px 16px;
   font-size: var(--text-sm);
   line-height: 1.7;
-  color: #292524;
+  color: var(--text-body);
 }
 
 .expandable-body p {
@@ -601,7 +602,7 @@ th {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #141e30;
+  background: var(--code-header);
   padding: 8px 16px;
   border-radius: 10px 10px 0 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -614,7 +615,7 @@ th {
 .copy-code-filename {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  color: #94a3b8;
+  color: var(--code-muted);
 }
 
 .copy-code-btn {
@@ -623,7 +624,7 @@ th {
   border-radius: 4px;
   padding: 3px 10px;
   font-size: var(--text-xs);
-  color: #94a3b8;
+  color: var(--code-muted);
   cursor: pointer;
   font-family: inherit;
   transition: all 0.15s;
@@ -824,7 +825,7 @@ th {
 }
 
 .search-result-excerpt mark {
-  background: rgba(13, 148, 136, 0.1);
+  background: var(--accent-tint);
   color: var(--accent);
   padding: 0 2px;
   border-radius: 2px;
@@ -841,7 +842,7 @@ th {
 .lightbox-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 41, 0.92);
+  background: oklch(0.18 0.012 var(--hue) / 0.92);
   z-index: 2000;
   display: flex;
   align-items: center;
@@ -871,7 +872,7 @@ th {
   right: 28px;
   background: transparent;
   border: none;
-  color: white;
+  color: var(--bg-surface);
   font-size: 36px;
   line-height: 1;
   cursor: pointer;
