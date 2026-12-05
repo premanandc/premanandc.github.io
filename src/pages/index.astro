@@ -109,18 +109,14 @@ const recentTalks = publicTalks.slice(0, HOME_LIMIT);
     font-weight: 500;
   }
 
-  /* Narrow screens: photo above the intro text */
+  /* Narrow screens: drop the photo so the headline and credentials come first */
   @media (max-width: 640px) {
     .hero {
-      flex-direction: column-reverse;
-      align-items: flex-start;
-      gap: 24px;
       padding: 32px 0;
     }
 
     .hero-image {
-      width: 96px;
-      height: 96px;
+      display: none;
     }
   }
 </style>

@@ -14,7 +14,7 @@ const links = [
 
 <nav>
   <a href="/" class="nav-brand">
-    <img src="/images/headshot.png" class="nav-avatar" alt="Prem Chandrasekaran" />
+    <img src="/favicon.svg" class="nav-mark" alt="" width="32" height="32" />
     <span class="nav-name">Prem Chandrasekaran</span>
   </a>
   <div class="nav-right">
@@ -56,11 +56,11 @@ const links = [
     color: var(--text-primary);
   }
 
-  .nav-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    object-fit: cover;
+  /* The brand mark, same as the favicon, so tab and page share one identity */
+  .nav-mark {
+    width: 32px;
+    height: 32px;
+    display: block;
   }
 
   .nav-name {
@@ -96,14 +96,20 @@ const links = [
     color: var(--accent);
   }
 
-  /* Narrow screens: keep the avatar, drop the name, tighten the gaps */
+  /* Narrow screens: keep the mark, drop the name, tighten the gaps */
   @media (max-width: 640px) {
     nav {
       padding: 12px 16px;
     }
 
+    /* Hidden visually but kept as the home link's accessible name */
     .nav-name {
-      display: none;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
     }
 
     .nav-right {
@@ -115,7 +121,7 @@ const links = [
     }
   }
 
-  /* Very narrow screens: the avatar already links home */
+  /* Very narrow screens: the mark already links home */
   @media (max-width: 400px) {
     .nav-links a[href='/'] {
       display: none;
