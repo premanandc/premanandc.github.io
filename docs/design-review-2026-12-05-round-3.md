@@ -4,6 +4,11 @@ Date: 5 December 2026, after rounds 1 and 2 and the speed work.
 Scope: local build of the current `main` (Home, Blog, Talks, About, an article, search), desktop 1440px and mobile 375px.
 Brief: `.impeccable.md`. Target feel is **authoritative, refined, quiet**.
 
+## Status
+
+- Done: 1 (search limited to content; decks not indexed), 2 (custom 404 page).
+- Open: 3 to 8.
+
 ## Summary
 
 The site meets the brief. Type, color, spacing and credentials are consistent across pages. Accessibility checks pass, and pages load in under a second on a throttled phone.
