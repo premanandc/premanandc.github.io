@@ -24,7 +24,7 @@ const { title, event, date, description, tags, url, eventUrl, videoUrl, coverIma
     {!compact && (
       <>
         <p>{description}</p>
-        <div class="entry-tags">
+        <div class="entry-tags" data-pagefind-ignore>
           {tags.map(tag => <span class="tag">{tag}</span>)}
         </div>
       </>

@@ -14,7 +14,8 @@ const allTags = [...new Set(publicTalks.flatMap(t => t.tags))].sort();
     <p>Conference talks and presentations on AI, engineering, and software delivery.</p>
   </div>
   <TagFilter tags={allTags} list="talk-list" />
-  <div id="talk-list">
+  {/* Talks are found through this list; the decks themselves are not indexed */}
+  <div id="talk-list" data-pagefind-body>
     {publicTalks.map(talk => <TalkCard {...talk} />)}
   </div>
 </BaseLayout>

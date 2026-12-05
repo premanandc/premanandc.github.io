@@ -108,7 +108,7 @@ const articleSchema = {
       <div class="article-tags">
         {tags.map(tag => <span class="tag">{tag}</span>)}
       </div>
-      <h1>{title}</h1>
+      <h1 data-pagefind-meta="title">{title}</h1>
       <div class="article-meta">
         <img src={sized('/images/headshot.jpg', 320)} alt="Prem Chandrasekaran" class="meta-avatar" width="32" height="32" />
         <span>
@@ -147,9 +147,10 @@ const articleSchema = {
       />
     )}
     <div class="article-with-toc">
-      <div class="article-body">
+      {/* Search indexes only the body of published posts, not tags, bylines or drafts */}
+      <div class="article-body" data-pagefind-body={unlisted ? undefined : ''}>
         <slot />
-        <p class="article-copyright">
+        <p class="article-copyright" data-pagefind-ignore>
           &copy; {copyrightYear} {holders}.
           All rights reserved.
         </p>
