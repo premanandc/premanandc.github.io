@@ -18,6 +18,20 @@ const externalLinks = {
   },
 };
 
+// Wrap each table in a focusable scroll region, so wide tables scroll on
+// phones instead of squeezing every cell to a few words.
+const scrollableTables = {
+  name: 'scrollable-tables',
+  element: {
+    filter: ['table'],
+    visit(node, ctx) {
+      ctx.wrapNode(node, {
+        raw: '<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"></div>',
+      });
+    },
+  },
+};
+
 // Slugs of blog posts marked `unlisted: true` in their frontmatter.
 // Keep in sync when flipping an unlisted post to published or vice versa.
 const UNLISTED_BLOG_SLUGS = [
@@ -42,7 +56,7 @@ export default defineConfig({
     }),
   ],
   markdown: {
-    processor: satteri({ hastPlugins: [externalLinks] }),
+    processor: satteri({ hastPlugins: [externalLinks, scrollableTables] }),
   },
   output: 'static',
   // Astro 7 defaults to 'jsx', which drops whitespace between elements and

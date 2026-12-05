@@ -206,6 +206,7 @@ table {
 }
 
 th, td {
+  vertical-align: top;
   padding: 10px 14px;
   border-bottom: 1px solid var(--border);
   text-align: left;
@@ -218,6 +219,17 @@ th {
   font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.05em;
+}
+
+/* Scroll region added around tables by the scrollable-tables plugin */
+.table-scroll {
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+
+.table-scroll table {
+  margin: 0;
+  min-width: 34rem;
 }
 
 /* ── Tag Filter (blog and talks lists) ── */
@@ -451,6 +463,13 @@ th {
   .soundbite ~ h2,
   .soundbite ~ .callout {
     clear: right;
+  }
+}
+
+/* Phones: without the float, a pull quote just repeats the paragraph above it */
+@media (max-width: 767px) {
+  .soundbite {
+    display: none;
   }
 }
 

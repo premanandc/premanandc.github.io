@@ -42,9 +42,9 @@ In the old article, I wrote that rewards and penalties seldom work. Now I make t
 
 ## Start With Questions
 
-The old article recommended a full view. You collect metrics from the plan, development, build, test, deployment and production stages. Then you read them together. That recommendation prevents an incorrect diagnosis. For example, a team commits code quickly, but it also breaks the build quickly. A different team is slow because it waits for requirements.
-
 <Soundbite>It is easy to make a complete list. Attention and agreed definitions are in short supply.</Soundbite>
+
+The old article recommended a full view. You collect metrics from the plan, development, build, test, deployment and production stages. Then you read them together. That recommendation prevents an incorrect diagnosis. For example, a team commits code quickly, but it also breaks the build quickly. A different team is slow because it waits for requirements.
 
 But the recommendation did not help you to select metrics, and selection is the difficult part. There are many metrics. There are many frameworks, such as [DORA](https://dora.dev/guides/dora-metrics/), [SPACE](https://queue.acm.org/detail.cfm?id=3454124) and [Flow](https://getdx.com/blog/flow-metrics/). Many tools report tens of metrics by default. It is easy to make a complete list. Attention and agreed definitions are in short supply.
 
@@ -90,9 +90,9 @@ Check 4 asks which use a metric has. I divide the uses of a metric into three ty
 | Improve | Two or three metrics for the current bottleneck | Use a [ratchet](https://martinfowler.com/articles/useOfMetrics.html#MetricsAsARatchet). Each team starts from its own baseline. |
 | Watch | The full view: plan, code, build, test and production | Read them together to find the bottleneck and to see when people game a metric. Set no targets on them. |
 
-<Soundbite>A watched metric got a target, and nobody made that decision on purpose.</Soundbite>
-
 The full view from the old article is now the third row. It is a set of values to read. The short list of about eight holds the outcome and improve metrics. The full view is wider, and nobody reports it. Most of the metric problems that I know started in the same way. A watched metric got a target, and nobody made that decision on purpose. This is the two types of measurement from Austin, applied to one metric at a time.
+
+<Soundbite>A watched metric got a target, and nobody made that decision on purpose.</Soundbite>
 
 The second row solves a different problem. Each team improves from its own baseline. Nobody needs to rank teams. People then have less reason to increase a value artificially.
 
@@ -140,9 +140,9 @@ There are two limits. First, a metric can become stable at a good level. Then it
 
 Before the rise of coding agents, people wrote the code, the tests and the commit messages. Now coding agents write a large part of all three. This changes the argument in three ways.
 
-**Activity becomes cheap.** A count of lines, commits or tests gave little information before. Now it gives even less, because an agent makes all of them at almost no cost. The coverage example above becomes the usual result. Tell an agent to increase coverage, and it increases coverage. The agent does not intend to mislead you.
-
 <Soundbite>More sources do not give you more independent checks.</Soundbite>
+
+**Activity becomes cheap.** A count of lines, commits or tests gave little information before. Now it gives even less, because an agent makes all of them at almost no cost. The coverage example above becomes the usual result. Tell an agent to increase coverage, and it increases coverage. The agent does not intend to mislead you.
 
 **The full view is less independent.** The full view worked because different people made its sources. One developer wrote the change, its tests and the commit message. A different person wrote the acceptance criteria. Another person reviewed the change, and a tester checked it. Each one was a check on the others. Now agents also write acceptance criteria and review code. Then the same model can write the specification, the change and the check. More sources do not give you more independent checks. For how to keep the gates independent, see [Engineer What Surrounds the Model](/blog/engineer-what-surrounds-the-model).
 
