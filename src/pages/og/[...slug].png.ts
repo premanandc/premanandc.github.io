@@ -3,17 +3,18 @@ import { getCollection } from 'astro:content';
 import type { ReactNode } from 'react';
 import satori from 'satori';
 import sharp from 'sharp';
+import { authorList } from '../../utils/copyright';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
   return posts.map((post) => ({
     params: { slug: post.id },
-    props: { title: post.data.title, tags: post.data.tags },
+    props: { title: post.data.title, tags: post.data.tags, coAuthors: post.data.coAuthors },
   }));
 }
 
 export async function GET({ props }: APIContext) {
-  const { title, tags } = props as { title: string; tags: string[] };
+  const { title, tags, coAuthors } = props as { title: string; tags: string[]; coAuthors: string[] };
 
   const fontData = await fetch(
     'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700&display=swap'
@@ -39,7 +40,8 @@ export async function GET({ props }: APIContext) {
           height: '630px',
           // Satori 0.63 defaults to content-box; keep the padding inside 1200x630.
           boxSizing: 'border-box',
-          background: 'linear-gradient(135deg, #fafaf9 0%, #f5f5f4 100%)',
+          // Hex equivalents of the site's OKLCH tokens; Satori has no oklch().
+          background: '#f8fbfa', // --bg
           padding: '60px',
           fontFamily: 'Hanken Grotesk',
         },
@@ -56,25 +58,13 @@ export async function GET({ props }: APIContext) {
                 {
                   type: 'div',
                   props: {
+                    // Tags as quiet dot-separated metadata, as on the site
                     style: {
-                      display: 'flex',
-                      gap: '8px',
+                      fontSize: '20px',
+                      fontWeight: 700,
+                      color: '#5c6664', // --text-secondary
                     },
-                    children: tags.slice(0, 3).map((tag) => ({
-                      type: 'span',
-                      props: {
-                        style: {
-                          fontSize: '16px',
-                          fontWeight: 700,
-                          color: '#0d9488',
-                          background: 'rgba(13, 148, 136, 0.08)',
-                          border: '1px solid rgba(13, 148, 136, 0.2)',
-                          borderRadius: '99px',
-                          padding: '4px 14px',
-                        },
-                        children: tag,
-                      },
-                    })),
+                    children: tags.slice(0, 3).join('  \u00B7  '),
                   },
                 },
                 {
@@ -83,7 +73,7 @@ export async function GET({ props }: APIContext) {
                     style: {
                       fontSize: title.length > 50 ? '48px' : '56px',
                       fontWeight: 800,
-                      color: '#1c1917',
+                      color: '#141c1b', // --text-primary
                       lineHeight: 1.2,
                       margin: 0,
                       maxWidth: '900px',
@@ -118,9 +108,9 @@ export async function GET({ props }: APIContext) {
                           style: {
                             fontSize: '20px',
                             fontWeight: 700,
-                            color: '#1c1917',
+                            color: '#141c1b', // --text-primary
                           },
-                          children: 'Prem Chandrasekaran',
+                          children: authorList(coAuthors),
                         },
                       },
                     ],
@@ -132,7 +122,7 @@ export async function GET({ props }: APIContext) {
                     style: {
                       fontSize: '18px',
                       fontWeight: 700,
-                      color: '#0d9488',
+                      color: '#0f766d', // --accent
                     },
                     children: 'premonition.dev',
                   },

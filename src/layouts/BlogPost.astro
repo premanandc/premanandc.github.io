@@ -7,7 +7,7 @@ import SeriesNav from '../components/blog/SeriesNav.astro';
 import DraftFeedbackAnchors from '../components/blog/DraftFeedbackAnchors.tsx';
 import { buildFeedbackUrl } from '../utils/feedback';
 import { sized } from '../utils/image';
-import { copyrightHolders, OWNER } from '../utils/copyright';
+import { authorList, OWNER } from '../utils/copyright';
 import { collaborators } from '../data/profile';
 
 interface SeriesInfo {
@@ -37,7 +37,7 @@ interface Props {
 const { title, date, tags, readingTime, coverImage, excerpt, series, seriesParts, unlisted = false, coAuthors = [] } = Astro.props;
 
 const copyrightYear = date.getUTCFullYear();
-const holders = copyrightHolders(coAuthors);
+const holders = authorList(coAuthors);
 
 const slug = Astro.url.pathname.replace('/blog/', '').replace(/\/$/, '');
 const ogImage = coverImage ?? `/og/${slug}.png`;
