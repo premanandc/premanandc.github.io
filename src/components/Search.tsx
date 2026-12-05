@@ -18,8 +18,10 @@ export default function Search() {
   const loadPagefind = useCallback(async () => {
     if (pagefindRef.current) return;
     try {
-      // @ts-expect-error - Pagefind is generated at build time and resolved at runtime
-      pagefindRef.current = await import(/* @vite-ignore */ '/pagefind/pagefind.js');
+      // Pagefind is generated at build time. A variable path keeps Vite from
+      // trying to resolve it in dev, where the file does not exist.
+      const pagefindUrl = '/pagefind/pagefind.js';
+      pagefindRef.current = await import(/* @vite-ignore */ pagefindUrl);
       await pagefindRef.current.init();
     } catch {
       // Pagefind not available (dev mode without index)
