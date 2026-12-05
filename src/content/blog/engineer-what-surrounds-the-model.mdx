@@ -79,7 +79,7 @@ A mod that compensates for a model weakness is inner-ring work. Examples are a s
 
 A mod that encodes a fact about your codebase is outer-ring work. A mod that refuses edits to generated code is a permission. A mod that runs your architecture check after each edit is a sensor. These mods stay useful when the model changes.
 
-<Callout variant="warning" label="Use Mods with Caution" client:visible>
+<Callout variant="warning" label="Use Mods with Caution">
 A mod is powerful because it runs inside the agent. That also makes it dangerous. The Claude Code docs say "Mods aren't sandboxed." A mod runs with your permissions. For example, it can read your secrets, rewrite your prompts, and approve a tool call that an ask rule would stop. Install mods only from authors that you trust. Before you load a mod, read its code, or run `claude plugin validate` to list what it does. When the agent writes a mod for itself, review that code as you review any code that runs as you.
 </Callout>
 

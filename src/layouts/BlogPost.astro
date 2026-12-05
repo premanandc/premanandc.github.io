@@ -158,12 +158,12 @@ const articleSchema = {
         )}
       </div>
       <aside class="toc-sidebar">
-        <TableOfContents client:load />
+        <TableOfContents client:idle />
       </aside>
     </div>
   </article>
   {unlisted && <DraftFeedbackAnchors client:load slug={slug} title={title} />}
-  <Lightbox client:load />
+  <Lightbox client:idle />
 </BaseLayout>
 
 <style>
