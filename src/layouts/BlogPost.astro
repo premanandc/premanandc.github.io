@@ -110,7 +110,7 @@ const articleSchema = {
       </div>
       <h1>{title}</h1>
       <div class="article-meta">
-        <img src={sized('/images/headshot.png', 320)} alt="Prem Chandrasekaran" class="meta-avatar" width="32" height="32" />
+        <img src={sized('/images/headshot.jpg', 320)} alt="Prem Chandrasekaran" class="meta-avatar" width="32" height="32" />
         <span>
           {OWNER}{coAuthors.map((name, i) => (
             <>{i === coAuthors.length - 1 ? ' and ' : ', '}{collaborators[name]

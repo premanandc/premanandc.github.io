@@ -16,7 +16,7 @@ const { title, description = 'Prem Chandrasekaran — engineering leader, writer
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const fullTitle = `${title} | premonition.dev`;
-const socialImage = ogImage ? new URL(ogImage, Astro.site).href : new URL('/images/headshot.png', Astro.site).href;
+const socialImage = ogImage ? new URL(ogImage, Astro.site).href : new URL('/images/headshot.jpg', Astro.site).href;
 
 const websiteSchema = {
   '@context': 'https://schema.org',
