@@ -1,5 +1,6 @@
 ---
 import type { Talk } from '../data/talks';
+import { sized } from '../utils/image';
 
 type Props = Talk;
 
@@ -7,7 +8,7 @@ const { title, event, date, description, tags, url, eventUrl, videoUrl, coverIma
 ---
 
 <article class="entry" data-tags={tags.join('|')}>
-  {coverImage && <img src={coverImage} alt="" class="entry-cover" />}
+  {coverImage && <img src={sized(coverImage, 320)} alt="" class="entry-cover" width="160" height="90" loading="lazy" decoding="async" />}
   <div class="entry-body">
     <div class="entry-meta">
       <span>{date}</span>

@@ -6,6 +6,7 @@ import TalkCard from '../components/TalkCard.astro';
 import Credentials from '../components/Credentials.astro';
 import { talks } from '../data/talks';
 import { getReadingTime } from '../utils/reading-time';
+import { sized } from '../utils/image';
 
 const allPosts = (await getCollection('blog', ({ data }) => !data.draft && !data.unlisted))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -23,7 +24,7 @@ const recentTalks = publicTalks.slice(0, HOME_LIMIT);
       <h1>Engineering leader who writes about what actually works.</h1>
       <p>I build software, lead teams, and write about the gap between what technologies promise and what they deliver.</p>
     </div>
-    <img src="/images/headshot.png" class="hero-image" alt="Prem Chandrasekaran" />
+    <img src={sized('/images/headshot.png', 320)} class="hero-image" alt="Prem Chandrasekaran" width="140" height="140" />
   </section>
 
   <Credentials />

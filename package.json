@@ -3,7 +3,9 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
+    "predev": "node scripts/make-image-variants.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/make-image-variants.mjs",
     "build": "astro build && npx pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro"

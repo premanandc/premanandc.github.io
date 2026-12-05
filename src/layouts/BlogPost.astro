@@ -6,6 +6,7 @@ import Lightbox from '../components/blog/Lightbox.tsx';
 import SeriesNav from '../components/blog/SeriesNav.astro';
 import DraftFeedbackAnchors from '../components/blog/DraftFeedbackAnchors.tsx';
 import { buildFeedbackUrl } from '../utils/feedback';
+import { sized } from '../utils/image';
 import { copyrightHolders, OWNER } from '../utils/copyright';
 
 interface SeriesInfo {
@@ -101,7 +102,7 @@ const articleSchema = {
       </div>
       <h1>{title}</h1>
       <div class="article-meta">
-        <img src="/images/headshot.png" alt="Prem Chandrasekaran" class="meta-avatar" />
+        <img src={sized('/images/headshot.png', 320)} alt="Prem Chandrasekaran" class="meta-avatar" width="32" height="32" />
         <span>Prem Chandrasekaran</span>
         <span class="meta-dot">&bull;</span>
         <span>{formattedDate}</span>
@@ -110,7 +111,7 @@ const articleSchema = {
       </div>
     </header>
     {coverImage && (
-      <img src={coverImage} alt={title} class="cover-image" />
+      <img src={sized(coverImage, 1360)} alt={title} class="cover-image" fetchpriority="high" />
     )}
     {series && seriesParts && (
       <SeriesNav
