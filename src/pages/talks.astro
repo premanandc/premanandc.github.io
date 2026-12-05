@@ -2,16 +2,17 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TalkCard from '../components/TalkCard.astro';
 import TagFilter from '../components/TagFilter.astro';
+import { tagsByCount } from '../utils/tags';
 import { talks } from '../data/talks';
 
 const publicTalks = talks.filter(t => !t.unlisted);
-const allTags = [...new Set(publicTalks.flatMap(t => t.tags))].sort();
+const allTags = tagsByCount(publicTalks.map(t => t.tags));
 ---
 
-<BaseLayout title="Talks" description="Conference talks and presentations by Prem Chandrasekaran.">
+<BaseLayout title="Talks" description="Conference talks and workshops on software engineering, including AI-assisted delivery, data architecture, domain-driven design and more.">
   <div class="talks-header">
     <h1>Talks</h1>
-    <p>Conference talks and presentations on AI, engineering, and software delivery.</p>
+    <p>Conference talks and workshops on software engineering, including AI-assisted delivery, data architecture, domain-driven design and more.</p>
   </div>
   <TagFilter tags={allTags} list="talk-list" />
   {/* Talks are found through this list; the decks themselves are not indexed */}

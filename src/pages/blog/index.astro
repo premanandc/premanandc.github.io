@@ -3,12 +3,13 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import TagFilter from '../../components/TagFilter.astro';
+import { tagsByCount } from '../../utils/tags';
 import { getReadingTime } from '../../utils/reading-time';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft && !data.unlisted))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-const allTags = [...new Set(posts.flatMap(p => p.data.tags))].sort();
+const allTags = tagsByCount(posts.map(p => p.data.tags));
 ---
 
 <BaseLayout title="Blog" description="Essays on software engineering, including AI-assisted delivery, engineering leadership, architecture and more.">
