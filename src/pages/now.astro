@@ -8,6 +8,7 @@ import { talks } from '../data/talks';
 const engagements: [string, Engagement[]][] = [
   ['Ongoing', now.ongoing],
   ['Upcoming', now.upcoming],
+  ['Recently Completed', now.recentlyCompleted],
 ];
 
 const latestPost = (await getCollection('blog', ({ data }) => !data.draft && !data.unlisted))
@@ -38,7 +39,7 @@ const latestTalk = talks.filter(t => !t.unlisted)[0];
                 <strong>
                   {item.url ? <a href={item.url}>{item.name}</a> : item.name}
                 </strong>
-                <span class="now-desc"> — {item.description}{item.coInstructor && (
+                <span class="now-desc">{item.description}{item.coInstructor && (
                   <> Co-taught with <a href={item.coInstructor.url}>{item.coInstructor.name}</a>.</>
                 )}</span>
               </div>
@@ -151,17 +152,24 @@ const latestTalk = talks.filter(t => !t.unlisted)[0];
   }
 
   .now-list li::before {
-    content: '—';
+    content: '';
     position: absolute;
-    left: 0;
-    color: var(--accent);
+    left: 2px;
+    top: 0.75em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
   }
 
+  /* Description on its own line under the name, so no separator is needed */
   .now-desc {
+    display: block;
+    margin-top: 2px;
     color: var(--text-secondary);
   }
 
-  /* An item with a cover shows the cover in place of the dash, as on the home page rows */
+  /* An item with a cover shows the cover in place of the dot, as on the home page rows */
   .now-list li.has-cover {
     display: flex;
     gap: 16px;
