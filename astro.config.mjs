@@ -49,6 +49,7 @@ export default defineConfig({
     mdx(),
     sitemap({
       filter: (page) =>
+        !page.includes('/404') &&
         !page.includes('/blog/drafts') &&
         !page.includes('/talks/drafts') &&
         !UNLISTED_BLOG_SLUGS.some((slug) => page.includes(`/blog/${slug}`)) &&
