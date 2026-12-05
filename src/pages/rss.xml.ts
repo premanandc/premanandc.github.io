@@ -8,7 +8,7 @@ export async function GET(context: APIContext) {
 
   return rss({
     title: 'Prem Chandrasekaran — premonition.dev',
-    description: 'Writing about AI, engineering leadership, and what actually works in software delivery.',
+    description: 'Essays on software engineering, including AI-assisted delivery, engineering leadership, architecture and more.',
     site: context.site!,
     items: posts.map((post) => ({
       title: post.data.title,

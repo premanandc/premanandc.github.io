@@ -11,10 +11,10 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft && !data.un
 const allTags = [...new Set(posts.flatMap(p => p.data.tags))].sort();
 ---
 
-<BaseLayout title="Blog" description="Writing about AI, engineering leadership, and software delivery.">
+<BaseLayout title="Blog" description="Essays on software engineering, including AI-assisted delivery, engineering leadership, architecture and more.">
   <div class="blog-header">
     <h1>Blog</h1>
-    <p>Writing about AI, engineering leadership, and what actually works in software delivery.</p>
+    <p>Essays on software engineering, including AI-assisted delivery, engineering leadership, architecture and more.</p>
   </div>
   <TagFilter tags={allTags} list="post-list" />
   <div id="post-list">
