@@ -287,6 +287,14 @@ th {
   transition: background 0.15s;
 }
 
+.entry-compact {
+  align-items: center;
+}
+
+.entry-compact h3 {
+  margin-bottom: 0;
+}
+
 .entry[hidden] {
   display: none;
 }

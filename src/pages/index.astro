@@ -49,7 +49,7 @@ const recentTalks = publicTalks.slice(0, HOME_LIMIT);
 
   <h2 class="section-title">Recent Talks</h2>
   <div>
-    {recentTalks.map(talk => <TalkCard {...talk} />)}
+    {recentTalks.map(talk => <TalkCard {...talk} compact />)}
   </div>
   {publicTalks.length > recentTalks.length && (
     <a href="/talks" class="section-more">View all talks &rarr;</a>
@@ -92,8 +92,9 @@ const recentTalks = publicTalks.slice(0, HOME_LIMIT);
     border: 3px solid var(--border);
   }
 
+  /* More space above a section than between its rows, so sections read as groups */
   .section-title {
-    margin: var(--space-xl) 0 0;
+    margin: var(--space-2xl) 0 0;
     padding-bottom: var(--space-2xs);
     border-bottom: 1px solid var(--border);
     font-size: var(--text-xs);
