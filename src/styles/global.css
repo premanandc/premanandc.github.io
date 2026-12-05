@@ -63,13 +63,13 @@ a:hover {
 
 /* Links inside running text need a cue other than color (WCAG 1.4.1).
    Classless links only, so card, nav and button links keep their own styles. */
-:where(.article-body, .about-content, .now-list, .pulse-bar, .entry-meta) a:not([class]) {
+:where(.article-body, .about-content, .now-list, .entry-meta, .article-meta) a:not([class]) {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
-:where(.article-body, .about-content, .now-list, .entry-meta) a:not([class]):hover {
+:where(.article-body, .about-content, .now-list, .entry-meta, .article-meta) a:not([class]):hover {
   text-decoration-thickness: 2px;
 }
 
