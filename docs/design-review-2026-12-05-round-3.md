@@ -7,7 +7,8 @@ Brief: `.impeccable.md`. Target feel is **authoritative, refined, quiet**.
 ## Status
 
 - Done: 1 (search limited to content; decks not indexed), 2 (custom 404 page).
-- Open: 3 to 8.
+- Also done: 3 (Talks subtitle), 4 (event names), 5 (About topics), 6 (filter tags sorted by use), 7 (View all links 16px).
+- Open: 8 (watch only).
 
 ## Summary
 
