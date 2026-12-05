@@ -33,7 +33,7 @@ const latestTalk = talks.filter(t => !t.unlisted)[0];
             <li class:list={[{ 'has-cover': item.coverImage }]}>
               {item.coverImage && (
                 <a href={item.url} class="now-cover-link" tabindex="-1" aria-hidden="true">
-                  <img src={sized(item.coverImage, 320)} alt="" class="entry-cover" width="160" height="90" loading="lazy" decoding="async" />
+                  <img src={sized(item.coverImage, 320)} srcset={`${sized(item.coverImage, 320)} 320w, ${sized(item.coverImage, 1360)} 1360w`} sizes="(max-width: 640px) 100vw, 160px" alt="" class="entry-cover" width="160" height="90" loading="lazy" decoding="async" />
                 </a>
               )}
               <div>
@@ -109,13 +109,13 @@ const latestTalk = talks.filter(t => !t.unlisted)[0];
   }
 
   .now-header {
-    padding: 40px 0 24px;
+    padding: var(--space-xl) 0 var(--space-md);
     border-bottom: 1px solid var(--border);
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2xs);
   }
 
   .now-header h1 {
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2xs);
   }
 
   .now-header p {
@@ -124,7 +124,7 @@ const latestTalk = talks.filter(t => !t.unlisted)[0];
   }
 
   .now-section {
-    padding: 24px 0;
+    padding: var(--space-md) 0;
     border-bottom: 1px solid var(--border);
   }
 
@@ -134,7 +134,7 @@ const latestTalk = talks.filter(t => !t.unlisted)[0];
     text-transform: uppercase;
     letter-spacing: 1.5px;
     color: var(--text-secondary);
-    margin-bottom: 16px;
+    margin-bottom: var(--space-sm);
   }
 
   .now-list {
@@ -146,9 +146,9 @@ const latestTalk = talks.filter(t => !t.unlisted)[0];
   .now-list li {
     font-size: var(--text-sm);
     line-height: 1.7;
-    margin-bottom: 10px;
+    margin-bottom: var(--space-xs);
     color: var(--text-body);
-    padding-left: 16px;
+    padding-left: var(--space-sm);
     position: relative;
   }
 
@@ -173,13 +173,13 @@ const latestTalk = talks.filter(t => !t.unlisted)[0];
   /* An item with a cover shows the cover in place of the dot, as on the home page rows */
   .now-list li.has-cover {
     display: flex;
-    gap: 16px;
+    gap: var(--space-sm);
     align-items: flex-start;
     padding-left: 0;
   }
 
   .now-list li.has-cover:not(:first-child) {
-    margin-top: 16px;
+    margin-top: var(--space-sm);
   }
 
   .now-list li.has-cover::before {
@@ -195,7 +195,7 @@ const latestTalk = talks.filter(t => !t.unlisted)[0];
   @media (max-width: 640px) {
     .now-list li.has-cover {
       flex-direction: column;
-      gap: 10px;
+      gap: var(--space-xs);
     }
 
     .now-cover-link {
@@ -209,13 +209,13 @@ const latestTalk = talks.filter(t => !t.unlisted)[0];
   }
 
   .now-footer {
-    padding: 24px 0;
+    padding: var(--space-md) 0;
     color: var(--text-secondary);
     font-size: var(--text-xs);
   }
 
   .now-inspired {
-    margin-top: 4px;
+    margin-top: var(--space-3xs);
     font-size: var(--text-xs);
   }
 </style>

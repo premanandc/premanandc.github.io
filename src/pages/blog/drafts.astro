@@ -37,13 +37,13 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft && data.unl
 
 <style>
   .blog-header {
-    padding: 40px 0 24px;
+    padding: var(--space-xl) 0 var(--space-md);
     border-bottom: 1px solid var(--border);
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2xs);
   }
 
   .blog-header h1 {
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2xs);
   }
 
   .blog-header p {
@@ -52,7 +52,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft && data.unl
   }
 
   .posts-empty {
-    padding: 40px 0;
+    padding: var(--space-xl) 0;
     color: var(--text-secondary);
     font-size: var(--text-sm);
   }

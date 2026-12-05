@@ -79,8 +79,8 @@ const personSchema = {
 <style>
   .about-layout {
     display: flex;
-    gap: 48px;
-    padding: 40px 0;
+    gap: var(--space-xl);
+    padding: var(--space-xl) 0;
     align-items: flex-start;
   }
 
@@ -90,12 +90,12 @@ const personSchema = {
   }
 
   .about-content h1 {
-    margin-bottom: 20px;
+    margin-bottom: var(--space-md);
   }
 
   .about-content h2 {
-    margin-top: 2rem;
-    margin-bottom: 0.75rem;
+    margin-top: var(--space-lg);
+    margin-bottom: var(--space-xs);
     font-size: var(--text-lg);
   }
 
@@ -104,12 +104,12 @@ const personSchema = {
     list-style: none;
     padding-left: 0;
     display: grid;
-    gap: 20px;
+    gap: var(--space-md);
   }
 
   .about-content .book {
     display: flex;
-    gap: 16px;
+    gap: var(--space-sm);
     align-items: flex-start;
     margin-bottom: 0;
   }
@@ -132,8 +132,8 @@ const personSchema = {
   }
 
   .about-content h3 {
-    margin-top: 1.5rem;
-    margin-bottom: 0.5rem;
+    margin-top: var(--space-md);
+    margin-bottom: var(--space-2xs);
     font-size: var(--text-sm);
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -142,7 +142,7 @@ const personSchema = {
 
   /* Ready to copy into a conference program */
   .about-content .speaker-bio {
-    padding: 16px 20px;
+    padding: var(--space-sm) var(--space-md);
     background: var(--wash);
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -152,20 +152,20 @@ const personSchema = {
     font-family: var(--font-prose);
     font-size: var(--text-base);
     line-height: 1.65;
-    margin-bottom: 16px;
+    margin-bottom: var(--space-sm);
     color: var(--text-body);
   }
 
   .about-content ul {
     padding-left: 1.5em;
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-sm);
   }
 
   .about-content li {
     font-family: var(--font-prose);
     font-size: var(--text-base);
     line-height: 1.65;
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2xs);
     color: var(--text-body);
   }
 
@@ -183,7 +183,7 @@ const personSchema = {
   @media (max-width: 640px) {
     .about-layout {
       flex-direction: column;
-      gap: 24px;
+      gap: var(--space-md);
     }
 
     .about-image {

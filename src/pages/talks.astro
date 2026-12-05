@@ -21,13 +21,13 @@ const allTags = [...new Set(publicTalks.flatMap(t => t.tags))].sort();
 
 <style>
   .talks-header {
-    padding: 40px 0 24px;
+    padding: var(--space-xl) 0 var(--space-md);
     border-bottom: 1px solid var(--border);
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2xs);
   }
 
   .talks-header h1 {
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2xs);
   }
 
   .talks-header p {

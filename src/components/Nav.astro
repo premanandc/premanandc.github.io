@@ -40,14 +40,14 @@ const links = [
     max-width: 1080px;
     margin: 0 auto;
     /* 16px plus the 44px link targets keeps the bar at its old 76px height */
-    padding: 16px 32px;
+    padding: var(--space-sm) var(--space-lg);
     border-bottom: 1px solid var(--border);
   }
 
   .nav-brand {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-xs);
     text-decoration: none;
     color: var(--text-primary);
   }
@@ -71,18 +71,18 @@ const links = [
   .nav-right {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: var(--space-md);
   }
 
   .nav-links {
     display: flex;
-    gap: 28px;
+    gap: var(--space-lg);
   }
 
   /* Vertical padding gives a 44px tap target without moving the layout */
   .nav-links a {
     display: inline-block;
-    padding: 11px 0;
+    padding: var(--space-xs) 0;
     line-height: 22px;
     text-decoration: none;
     color: var(--text-secondary);
@@ -99,7 +99,7 @@ const links = [
   /* Narrow screens: keep the mark, drop the name, tighten the gaps */
   @media (max-width: 640px) {
     nav {
-      padding: 12px 16px;
+      padding: var(--space-xs) var(--space-sm);
     }
 
     /* Hidden visually but kept as the home link's accessible name */
@@ -113,11 +113,11 @@ const links = [
     }
 
     .nav-right {
-      gap: 12px;
+      gap: var(--space-xs);
     }
 
     .nav-links {
-      gap: 16px;
+      gap: var(--space-sm);
     }
   }
 

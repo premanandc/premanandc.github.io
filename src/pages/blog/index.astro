@@ -34,13 +34,13 @@ const allTags = [...new Set(posts.flatMap(p => p.data.tags))].sort();
 
 <style>
   .blog-header {
-    padding: 40px 0 24px;
+    padding: var(--space-xl) 0 var(--space-md);
     border-bottom: 1px solid var(--border);
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2xs);
   }
 
   .blog-header h1 {
-    margin-bottom: 8px;
+    margin-bottom: var(--space-2xs);
   }
 
   .blog-header p {
