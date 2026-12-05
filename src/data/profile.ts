@@ -16,6 +16,13 @@ export interface Book {
   status: string;
 }
 
+// Collaborators named in bylines and credits, with a link where one is known
+export const collaborators: Record<string, string | undefined> = {
+  'Pramod Sadalage': 'https://www.sadalage.com/',
+  'Zichuan Xiong': 'https://www.linkedin.com/in/zichuan-xiong-94aa3b13/',
+  'Karthik Krishnan': undefined,
+};
+
 export const role = {
   title: 'Market Tech Director',
   org: { name: 'Thoughtworks', url: 'https://www.thoughtworks.com' },
@@ -34,7 +41,7 @@ export const books: Book[] = [
     title: 'Data Architecture for Software Architects',
     url: 'https://learning.oreilly.com/library/view/data-architecture/9781098181185/',
     cover: '/images/books/data-architecture-for-software-architects.jpg',
-    coAuthor: { name: 'Pramod Sadalage', url: 'https://www.sadalage.com/' },
+    coAuthor: { name: 'Pramod Sadalage', url: collaborators['Pramod Sadalage'] },
     note: "In Early Release from O'Reilly.",
     status: "Early Release, O'Reilly",
   },

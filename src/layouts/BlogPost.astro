@@ -8,6 +8,7 @@ import DraftFeedbackAnchors from '../components/blog/DraftFeedbackAnchors.tsx';
 import { buildFeedbackUrl } from '../utils/feedback';
 import { sized } from '../utils/image';
 import { copyrightHolders, OWNER } from '../utils/copyright';
+import { collaborators } from '../data/profile';
 
 interface SeriesInfo {
   name: string;
@@ -55,11 +56,14 @@ const articleSchema = {
   'datePublished': date.toISOString(),
   'copyrightYear': copyrightYear,
   'copyrightHolder': [OWNER, ...coAuthors].map(name => ({ '@type': 'Person', 'name': name })),
-  'author': {
-    '@type': 'Person',
-    'name': 'Prem Chandrasekaran',
-    'url': 'https://premonition.dev/about',
-  },
+  'author': [
+    { '@type': 'Person', 'name': OWNER, 'url': 'https://premonition.dev/about' },
+    ...coAuthors.map(name => ({
+      '@type': 'Person',
+      'name': name,
+      ...(collaborators[name] && { 'url': collaborators[name] }),
+    })),
+  ],
   ...(coverImage && { 'image': new URL(coverImage, 'https://premonition.dev').href }),
   'publisher': {
     '@type': 'Person',
@@ -103,7 +107,13 @@ const articleSchema = {
       <h1>{title}</h1>
       <div class="article-meta">
         <img src={sized('/images/headshot.png', 320)} alt="Prem Chandrasekaran" class="meta-avatar" width="32" height="32" />
-        <span>Prem Chandrasekaran</span>
+        <span>
+          {OWNER}{coAuthors.map((name, i) => (
+            <>{i === coAuthors.length - 1 ? ' and ' : ', '}{collaborators[name]
+              ? <a href={collaborators[name]} target="_blank" rel="noopener noreferrer">{name}</a>
+              : name}</>
+          ))}
+        </span>
         <span class="meta-dot">&bull;</span>
         <span>{formattedDate}</span>
         <span class="meta-dot">&bull;</span>
