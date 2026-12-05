@@ -34,7 +34,7 @@ export const talks: Talk[] = [
   },
   {
     title: "Your Problem Isn't the Monolith. It's the Data.",
-    event: 'LDX3 London 2026',
+    event: 'LDX3 London',
     date: 'June 2026',
     description: 'Architecture endures when teams align on data lifecycles, not just APIs. A walk through one company that built a disciplined monolith, then decomposed without trauma.',
     url: '/talks/your-problem-isnt-the-monolith/',
@@ -54,7 +54,7 @@ export const talks: Talk[] = [
   },
   {
     title: 'Graph-Powered Storyworlds',
-    event: 'Neo4J Nodes AI',
+    event: 'Neo4j NODES AI',
     date: 'April 2026',
     description: 'Using Neo4j to keep 1M+ word LitRPG epics coherent with AI. Knowledge graphs act as narrative immune systems.',
     url: '/talks/graph-powered-storyworlds/',
