@@ -1,7 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import JsonLd from '../components/JsonLd.astro';
-import { books } from '../data/profile';
+import { books, role, podcast } from '../data/profile';
+import { talks } from '../data/talks';
+
+// Distinct events, newest first, for the speaking section
+const pastEvents = [...new Set(talks.filter(t => !t.unlisted).map(t => t.event))];
+
+const linkedIn = 'https://linkedin.com/in/premanandc';
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -23,13 +29,13 @@ const personSchema = {
 };
 ---
 
-<BaseLayout title="About" description="About Prem Chandrasekaran — software engineer, author, and speaker.">
+<BaseLayout title="About" description="About Prem Chandrasekaran, engineering leader, author, and speaker.">
   <JsonLd data={personSchema} slot="json-ld" />
   <div class="about-layout">
     <div class="about-content">
       <h1>About</h1>
 
-      <p>I'm Prem Chandrasekaran. I build software, lead engineering teams, and write about the gap between what technology promises and what it actually delivers. I co-host the <a href="https://www.thoughtworks.com/insights/podcasts/technology-podcasts" target="_blank" rel="noopener noreferrer">Thoughtworks Technology Podcast</a>. I also work at <a href="https://www.thoughtworks.com" target="_blank" rel="noopener noreferrer">Thoughtworks</a>.</p>
+      <p>I'm Prem Chandrasekaran, {role.title} at <a href={role.org.url} target="_blank" rel="noopener noreferrer">{role.org.name}</a>. I build software, lead engineering teams, and write about the gap between what technology promises and what it actually delivers. I also co-host the <a href={podcast.url} target="_blank" rel="noopener noreferrer">{podcast.name}</a>.</p>
 
       <h2>Books</h2>
       <ul>
@@ -44,16 +50,23 @@ const personSchema = {
 
       <h2>What I Write About</h2>
       <ul>
-        <li><strong>AI-assisted development</strong> — what actually accelerates delivery and what just accelerates rework</li>
-        <li><strong>Engineering leadership</strong> — the human systems around the technical systems</li>
-        <li><strong>Domain-Driven Design</strong> — modeling complex domains, bounded contexts, and event-driven architectures. I also run <a href="https://ddd-practitioners.com" target="_blank" rel="noopener noreferrer">ddd-practitioners.com</a></li>
+        <li><strong>AI-assisted development.</strong> What actually accelerates delivery, and what just accelerates rework.</li>
+        <li><strong>Engineering leadership.</strong> The human systems around the technical systems.</li>
+        <li><strong>Domain-Driven Design.</strong> Modeling complex domains, bounded contexts, and event-driven architectures. I also run <a href="https://ddd-practitioners.com" target="_blank" rel="noopener noreferrer">ddd-practitioners.com</a>.</li>
       </ul>
+
+      <h2>Speaking</h2>
+      <p>I give conference talks and run workshops on AI-assisted delivery, domain-driven design, and data architecture. Past stages include {pastEvents.join(', ')}. To invite me, <a href={linkedIn} target="_blank" rel="noopener noreferrer">send me a message on LinkedIn</a>.</p>
+
+      <h3>Speaker bio</h3>
+      <p class="speaker-bio">Prem Chandrasekaran is {role.title} at {role.org.name}. Prem writes and speaks about AI-assisted software delivery, domain-driven design, and data architecture. Prem wrote <em>{books[0].title}</em> with {books[0].coAuthor.name}, and is writing <em>{books[1].title}</em> with {books[1].coAuthor.name} for O'Reilly. Prem also co-hosts the {podcast.name}.</p>
+      <p><a href="/images/headshot.png" download="prem-chandrasekaran-headshot.png">Download headshot</a></p>
 
       <h2>Get in Touch</h2>
       <p>Find me on <a href="https://x.com/premanandc" target="_blank" rel="noopener noreferrer">X</a>, <a href="https://github.com/premanandc" target="_blank" rel="noopener noreferrer">GitHub</a>, and <a href="https://linkedin.com/in/premanandc" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
     </div>
     <div class="about-image">
-      <img src="/images/wordcloud.png" alt="Prem Chandrasekaran — word cloud portrait" />
+      <img src="/images/wordcloud.png" alt="Word cloud portrait of Prem Chandrasekaran" />
     </div>
   </div>
 </BaseLayout>
@@ -79,6 +92,23 @@ const personSchema = {
     margin-top: 2rem;
     margin-bottom: 0.75rem;
     font-size: var(--text-lg);
+  }
+
+  .about-content h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+  }
+
+  /* Ready to copy into a conference program */
+  .about-content .speaker-bio {
+    padding: 16px 20px;
+    background: var(--wash);
+    border: 1px solid var(--border);
+    border-radius: 8px;
   }
 
   .about-content p {

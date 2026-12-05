@@ -9,8 +9,7 @@ Brief: audience is engineering leaders, conference organizers, practitioners and
 
 Updated 4 December 2026.
 
-- Done: 1 (contrast), 2 (hydration error), 3 (link underlines), 4 (credentials on home), 5 (typography, now Literata and Hanken Grotesk), 6 (six-step type scale), 7 (OKLCH palette, one rare accent), 8 (side stripes removed), 9 (tags as plain text), 10 (pulse bar removed), 12 (headshot only in hero and bylines, hidden on mobile hero), 14 (brand mark in nav, light theme-color), 15 (nav touch targets), 18 (skip link, focus ring, reduced motion), 20 (robots.txt).
-- Partly done: 13 (book title corrected, co-authors credited).
+- Done: 1 (contrast), 2 (hydration error), 3 (link underlines), 4 (credentials on home), 5 (typography, now Literata and Hanken Grotesk), 6 (six-step type scale), 7 (OKLCH palette, one rare accent), 8 (side stripes removed), 9 (tags as plain text), 10 (pulse bar removed), 13 (role, speaking section, speaker bio, headshot download; word cloud kept by choice), 12 (headshot only in hero and bylines, hidden on mobile hero), 14 (brand mark in nav, light theme-color), 15 (nav touch targets), 18 (skip link, focus ring, reduced motion), 20 (robots.txt).
 - Open: all other findings.
 
 ## Summary
