@@ -114,10 +114,12 @@ const articleSchema = {
               : name}</>
           ))}
         </span>
-        <span class="meta-dot">&bull;</span>
-        <span>{formattedDate}</span>
-        <span class="meta-dot">&bull;</span>
-        <span>{readingTime}</span>
+        <span class="meta-when">
+          <span class="meta-dot meta-dot-lead" aria-hidden="true">&bull;</span>
+          <span>{formattedDate}</span>
+          <span class="meta-dot" aria-hidden="true">&bull;</span>
+          <span>{readingTime}</span>
+        </span>
       </div>
     </header>
     {coverImage && (
@@ -355,6 +357,25 @@ const articleSchema = {
     height: 32px;
     border-radius: 50%;
     object-fit: cover;
+  }
+
+  /* Date and reading time stay together. On phones they take their own line
+     without a leading dot, so no line starts or ends with a separator. */
+  .meta-when {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    .meta-when {
+      flex-basis: 100%;
+    }
+
+    .meta-dot-lead {
+      display: none;
+    }
   }
 
   .meta-dot {
