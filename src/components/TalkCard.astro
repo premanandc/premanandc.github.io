@@ -1,17 +1,13 @@
 ---
 import type { Talk } from '../data/talks';
-import TopicCover from './TopicCover.astro';
 
 type Props = Talk;
 
-const { title, event, date, description, tags, url, eventUrl, videoUrl } = Astro.props;
-
-// The cover shows the main topic, so the tag line lists only the others
-const [mainTopic, ...otherTags] = tags;
+const { title, event, date, description, tags, url, eventUrl, videoUrl, coverImage } = Astro.props;
 ---
 
 <article class="entry" data-tags={tags.join('|')}>
-  {mainTopic && <TopicCover kind="Talk" topic={mainTopic} />}
+  {coverImage && <img src={coverImage} alt="" class="entry-cover" />}
   <div class="entry-body">
     <div class="entry-meta">
       <span>{date}</span>
@@ -25,7 +21,7 @@ const [mainTopic, ...otherTags] = tags;
     <h3><a href={url} class="entry-link">{title}</a></h3>
     <p>{description}</p>
     <div class="entry-tags">
-      {otherTags.map(tag => <span class="tag">{tag}</span>)}
+      {tags.map(tag => <span class="tag">{tag}</span>)}
     </div>
     {videoUrl && (
       <div class="entry-actions">

@@ -38,6 +38,7 @@ const recentTalks = publicTalks.slice(0, HOME_LIMIT);
         tags={post.data.tags}
         slug={post.id}
         readingTime={getReadingTime(post.body ?? '')}
+        coverImage={post.data.coverImage}
       />
     ))}
   </div>

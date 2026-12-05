@@ -1,6 +1,4 @@
 ---
-import TopicCover from './TopicCover.astro';
-
 interface Props {
   title: string;
   date: Date;
@@ -8,12 +6,10 @@ interface Props {
   tags: string[];
   slug: string;
   readingTime: string;
+  coverImage?: string;
 }
 
-const { title, date, excerpt, tags, slug, readingTime } = Astro.props;
-
-// The cover shows the main topic, so the tag line lists only the others
-const [mainTopic, ...otherTags] = tags;
+const { title, date, excerpt, tags, slug, readingTime, coverImage } = Astro.props;
 
 const formattedDate = date.toLocaleDateString('en-US', {
   year: 'numeric',
@@ -22,7 +18,7 @@ const formattedDate = date.toLocaleDateString('en-US', {
 ---
 
 <a href={`/blog/${slug}`} class="entry" data-tags={tags.join('|')}>
-  {mainTopic && <TopicCover kind="Essay" topic={mainTopic} />}
+  {coverImage && <img src={coverImage} alt="" class="entry-cover" />}
   <div class="entry-body">
     <div class="entry-meta">
       <span>{formattedDate}</span>
@@ -32,7 +28,7 @@ const formattedDate = date.toLocaleDateString('en-US', {
     <h3>{title}</h3>
     <p>{excerpt}</p>
     <div class="entry-tags">
-      {otherTags.map(tag => <span class="tag">{tag}</span>)}
+      {tags.map(tag => <span class="tag">{tag}</span>)}
     </div>
   </div>
 </a>

@@ -29,6 +29,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft && data.unl
         tags={post.data.tags}
         slug={post.id}
         readingTime={getReadingTime(post.body ?? '')}
+        coverImage={post.data.coverImage}
       />
     ))}
   </div>
