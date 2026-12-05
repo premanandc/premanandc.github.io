@@ -1,4 +1,4 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 import react from '@astrojs/react';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
@@ -58,6 +58,37 @@ export default defineConfig({
   markdown: {
     processor: satteri({ hastPlugins: [externalLinks, scrollableTables] }),
   },
+  // Fonts are downloaded at build time and served from this site. Astro also
+  // generates size-matched fallback fonts, so text does not shift on swap.
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: 'Hanken Grotesk',
+      cssVariable: '--font-hanken',
+      weights: ['400 800'],
+      styles: ['normal', 'italic'],
+      subsets: ['latin'],
+      fallbacks: ['system-ui', 'sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Literata',
+      cssVariable: '--font-literata',
+      weights: ['400 700'],
+      styles: ['normal', 'italic'],
+      subsets: ['latin'],
+      fallbacks: ['Georgia', 'serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'JetBrains Mono',
+      cssVariable: '--font-jetbrains',
+      weights: [400, 500],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['monospace'],
+    },
+  ],
   output: 'static',
   // Astro 7 defaults to 'jsx', which drops whitespace between elements and
   // glues words together in pages and in the search index.

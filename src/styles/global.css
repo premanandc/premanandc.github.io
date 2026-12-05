@@ -21,9 +21,10 @@
   --accent-on-dark: oklch(0.8 0.12 var(--hue));
 
   /* Hanken Grotesk for headings and interface, Literata for long-form reading */
-  --font-ui: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
-  --font-prose: 'Literata', Georgia, serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  /* Families and size-matched fallbacks come from astro.config.mjs fonts */
+  --font-ui: var(--font-hanken);
+  --font-prose: var(--font-literata);
+  --font-mono: var(--font-jetbrains);
 
   /* Type scale. Each step is at least 1.2x the one below, except prose,
      which sits one notch above interface text because Literata runs small. */
