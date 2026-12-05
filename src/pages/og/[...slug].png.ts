@@ -16,7 +16,7 @@ export async function GET({ props }: APIContext) {
   const { title, tags } = props as { title: string; tags: string[] };
 
   const fontData = await fetch(
-    'https://fonts.googleapis.com/css2?family=Inter:wght@700;800&display=swap'
+    'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700&display=swap'
   ).then((res) => res.text())
     .then((css) => {
       const url = css.match(/src: url\(([^)]+)\)/)?.[1];
@@ -41,7 +41,7 @@ export async function GET({ props }: APIContext) {
           boxSizing: 'border-box',
           background: 'linear-gradient(135deg, #fafaf9 0%, #f5f5f4 100%)',
           padding: '60px',
-          fontFamily: 'Inter',
+          fontFamily: 'Hanken Grotesk',
         },
         children: [
           {
@@ -148,7 +148,7 @@ export async function GET({ props }: APIContext) {
       height: 630,
       fonts: [
         {
-          name: 'Inter',
+          name: 'Hanken Grotesk',
           data: fontData,
           weight: 700,
           style: 'normal' as const,
