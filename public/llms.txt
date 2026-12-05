@@ -20,7 +20,7 @@ A three-part series examining AI coding tools across three real projects — whe
 ## Books by Prem Chandrasekaran
 
 - [Domain-Driven Design with Java](https://www.amazon.com/Domain-Driven-Design-Java-Practitioners-inventive-ebook/dp/B09MV42W27/): A practitioners' guide to building inventive software
-- [Data Architecture in the AI Age](https://learning.oreilly.com/library/view/data-architecture/9781098181185/): Upcoming, published by O'Reilly
+- [Data Architecture for Software Architects](https://learning.oreilly.com/library/view/data-architecture/9781098181185/): Co-written with Pramod Sadalage, in Early Release from O'Reilly
 
 ## Talks
 
