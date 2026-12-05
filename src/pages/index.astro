@@ -69,14 +69,14 @@ const recentTalks = publicTalks.slice(0, HOME_LIMIT);
   }
 
   .hero-text h1 {
-    font-size: 32px;
+    font-size: var(--text-2xl);
     font-weight: 800;
-    line-height: 1.25;
+    line-height: 1.12;
     margin-bottom: 12px;
   }
 
   .hero-text p {
-    font-size: 16px;
+    font-size: var(--text-base);
     color: var(--text-secondary);
     line-height: 1.7;
     max-width: 540px;
@@ -95,7 +95,7 @@ const recentTalks = publicTalks.slice(0, HOME_LIMIT);
     margin: 40px 0 0;
     padding-bottom: 8px;
     border-bottom: 1px solid var(--border);
-    font-size: 13px;
+    font-size: var(--text-xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1.5px;
@@ -105,7 +105,7 @@ const recentTalks = publicTalks.slice(0, HOME_LIMIT);
   .section-more {
     display: inline-block;
     margin-top: 16px;
-    font-size: 13px;
+    font-size: var(--text-xs);
     font-weight: 500;
   }
 

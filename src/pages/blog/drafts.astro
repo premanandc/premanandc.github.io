@@ -48,12 +48,12 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft && data.unl
 
   .blog-header p {
     color: var(--text-secondary);
-    font-size: 16px;
+    font-size: var(--text-sm);
   }
 
   .posts-empty {
     padding: 40px 0;
     color: var(--text-secondary);
-    font-size: 15px;
+    font-size: var(--text-sm);
   }
 </style>

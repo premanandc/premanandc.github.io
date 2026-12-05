@@ -50,7 +50,7 @@ const { seriesName, currentPart, total, parts } = Astro.props;
   }
 
   .series-label {
-    font-size: 10px;
+    font-size: var(--text-xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -61,7 +61,7 @@ const { seriesName, currentPart, total, parts } = Astro.props;
   }
 
   .series-name {
-    font-size: 14px;
+    font-size: var(--text-sm);
     font-weight: 600;
     color: var(--text-primary);
   }
@@ -76,7 +76,7 @@ const { seriesName, currentPart, total, parts } = Astro.props;
   .series-part {
     counter-increment: series;
     padding: 6px 0;
-    font-size: 14px;
+    font-size: var(--text-sm);
     line-height: 1.4;
   }
 
