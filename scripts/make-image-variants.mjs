@@ -6,9 +6,9 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const PUBLIC = 'public';
-const SOURCE_DIRS = ['images/blog', 'images/talks', 'images/now'];
+const SOURCE_DIRS = ['images/blog', 'images/talks', 'images/now', 'images/books'];
 const EXTRA_FILES = ['images/headshot.png'];
-const WIDTHS = [320, 1360];
+const WIDTHS = [320, 720, 1360];
 const RASTER = /\.(png|jpe?g|webp)$/i;
 
 async function sources() {

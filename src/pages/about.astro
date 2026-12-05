@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import JsonLd from '../components/JsonLd.astro';
 import { books, role, podcast, otherStages } from '../data/profile';
 import { talks } from '../data/talks';
+import { sized } from '../utils/image';
 
 // Distinct events, newest first, for the speaking section
 const pastEvents = [...new Set([...otherStages, ...talks.filter(t => !t.unlisted).map(t => t.event)])];
@@ -42,7 +43,7 @@ const personSchema = {
         {books.map(book => (
           <li class="book">
             <a href={book.url} target="_blank" rel="noopener noreferrer" class="book-cover" tabindex="-1" aria-hidden="true">
-              <img src={book.cover} alt="" width="72" height="90" loading="lazy" />
+              <img src={sized(book.cover, 320)} alt="" width="72" height="90" loading="lazy" decoding="async" />
             </a>
             <p>
               <a href={book.url} target="_blank" rel="noopener noreferrer"><strong>{book.title}</strong></a>, co-written with {book.coAuthor.url
