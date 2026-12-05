@@ -9,7 +9,7 @@ Brief: audience is engineering leaders, conference organizers, practitioners and
 
 Updated 4 December 2026.
 
-- Done: 1 (contrast), 2 (hydration error), 3 (link underlines), 5 (typography, now Literata and Hanken Grotesk), 15 (nav touch targets), 18 (skip link, focus ring, reduced motion), 20 (robots.txt).
+- Done: 1 (contrast), 2 (hydration error), 3 (link underlines), 4 (credentials on home), 5 (typography, now Literata and Hanken Grotesk), 10 (pulse bar removed), 15 (nav touch targets), 18 (skip link, focus ring, reduced motion), 20 (robots.txt).
 - Partly done: 6 (article title and headings resized; full type scale still open), 13 (book title corrected and Pramod Sadalage credited).
 - Open: all other findings.
 

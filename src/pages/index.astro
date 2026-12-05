@@ -3,23 +3,18 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import TalkCard from '../components/TalkCard.astro';
-import PulseBar from '../components/PulseBar.astro';
+import Credentials from '../components/Credentials.astro';
 import { talks } from '../data/talks';
-import { now } from '../data/now';
 import { getReadingTime } from '../utils/reading-time';
-import { getLastCommitDate } from '../utils/github';
 
 const allPosts = (await getCollection('blog', ({ data }) => !data.draft && !data.unlisted))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 const HOME_LIMIT = 4;
 const posts = allPosts.slice(0, HOME_LIMIT);
-const latestPost = allPosts[0];
 
 const publicTalks = talks.filter(t => !t.unlisted);
 const recentTalks = publicTalks.slice(0, HOME_LIMIT);
-
-const lastCommitDate = await getLastCommitDate('premanandc');
 ---
 
 <BaseLayout title="Home">
@@ -31,13 +26,7 @@ const lastCommitDate = await getLastCommitDate('premanandc');
     <img src="/images/headshot.png" class="hero-image" alt="Prem Chandrasekaran" />
   </section>
 
-  <PulseBar
-    lastPostTitle={latestPost?.data.title}
-    lastPostSlug={latestPost?.id}
-    lastPostDate={latestPost?.data.date}
-    lastCommitDate={lastCommitDate}
-    nowUpdated={now.lastUpdated}
-  />
+  <Credentials />
 
   <h2 class="section-title">Latest Writing</h2>
   <div>

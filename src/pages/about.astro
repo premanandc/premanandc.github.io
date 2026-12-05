@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import JsonLd from '../components/JsonLd.astro';
+import { books } from '../data/profile';
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -32,8 +33,13 @@ const personSchema = {
 
       <h2>Books</h2>
       <ul>
-        <li><a href="https://www.amazon.com/Domain-Driven-Design-Java-Practitioners-inventive-ebook/dp/B09MV42W27/" target="_blank" rel="noopener noreferrer"><strong>Domain-Driven Design with Java</strong></a> — a practitioners' guide to building inventive software</li>
-        <li><a href="https://learning.oreilly.com/library/view/data-architecture/9781098181185/" target="_blank" rel="noopener noreferrer"><strong>Data Architecture for Software Architects</strong></a> — co-written with <a href="https://www.sadalage.com/" target="_blank" rel="noopener noreferrer">Pramod Sadalage</a>, in Early Release from O'Reilly</li>
+        {books.map(book => (
+          <li>
+            <a href={book.url} target="_blank" rel="noopener noreferrer"><strong>{book.title}</strong></a>, co-written with {book.coAuthor.url
+              ? <a href={book.coAuthor.url} target="_blank" rel="noopener noreferrer">{book.coAuthor.name}</a>
+              : book.coAuthor.name}. {book.note}
+          </li>
+        ))}
       </ul>
 
       <h2>What I Write About</h2>

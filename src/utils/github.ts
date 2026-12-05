@@ -63,19 +63,3 @@ export async function getRecentActivity(username: string, limit = 5): Promise<Gi
     return [];
   }
 }
-
-export async function getLastCommitDate(username: string): Promise<Date | null> {
-  try {
-    const res = await fetch(`https://api.github.com/users/${username}/events/public`, {
-      headers: { 'User-Agent': 'premonition.dev' },
-    });
-
-    if (!res.ok) return null;
-
-    const events: GitHubApiEvent[] = await res.json();
-    const push = events.find((e) => e.type === 'PushEvent');
-    return push ? new Date(push.created_at) : null;
-  } catch {
-    return null;
-  }
-}
