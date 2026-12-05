@@ -21,6 +21,7 @@ const recentTalks = publicTalks.slice(0, HOME_LIMIT);
 <BaseLayout title="Home">
   <section class="hero">
     <div class="hero-text">
+      <p class="hero-kicker">Premonitions</p>
       <h1>What speeds up delivery, and what only speeds up rework.</h1>
       <p>Essays and talks on AI-assisted delivery, domain-driven design, and data architecture.</p>
     </div>
@@ -67,6 +68,16 @@ const recentTalks = publicTalks.slice(0, HOME_LIMIT);
 
   .hero-text {
     flex: 1;
+  }
+
+  /* Names the site above the headline; a column title for the warnings below */
+  .hero-text .hero-kicker {
+    margin-bottom: var(--space-xs);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
   }
 
   .hero-text h1 {
