@@ -4,6 +4,13 @@ Date: 4 December 2026, after the fixes from round 1 went live.
 Scope: live site at https://premonition.dev (Home, Blog, an article, About), desktop 1440px and mobile 375px, plus a source check.
 Brief: `.impeccable.md`. Audience is engineering leaders, conference organizers, practitioners and clients. Target feel is **authoritative, refined, quiet**.
 
+## Status
+
+Updated 4 December 2026.
+
+- Done: 1 (analytics async), 2 (resized WebP thumbnails, home images 4.6 MB to 193 KB), 3 (co-authors in bylines and JSON-LD), 4 (compact talk rows, section spacing), 5 (home lead rewritten), 6 (4px spacing scale), 7 (social previews restyled, co-authors named).
+- Open: 8 to 13.
+
 ## Summary
 
 The site now matches the brief much more closely. Literata and Hanken Grotesk give it a voice. Teal is rare. Credentials are on the home page. Lighthouse scores 100 for accessibility, best practices and SEO.
